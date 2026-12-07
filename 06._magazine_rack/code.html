@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+
+<html lang="ml"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>BALAG - Magazine Rack</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Malayalam:wght@400;500;600;700&amp;family=Poppins:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "tertiary": "#4e0076",
+            "tertiary-fixed": "#f5d9ff",
+            "on-error": "#ffffff",
+            "on-tertiary": "#ffffff",
+            "primary-fixed-dim": "#e4b5ff",
+            "outline": "#7f7383",
+            "on-surface": "#1b1b1c",
+            "inverse-surface": "#303030",
+            "inverse-primary": "#e4b5ff",
+            "on-tertiary-container": "#db9bff",
+            "on-primary-fixed": "#2f004b",
+            "secondary": "#006d43",
+            "outline-variant": "#d0c2d3",
+            "inverse-on-surface": "#f3f0ef",
+            "on-surface-variant": "#4d4351",
+            "secondary-container": "#75f8b3",
+            "on-tertiary-fixed-variant": "#6c179d",
+            "secondary-fixed": "#78fbb6",
+            "surface-bright": "#fcf9f8",
+            "surface-variant": "#e5e2e1",
+            "surface-container-highest": "#e5e2e1",
+            "surface-container-lowest": "#ffffff",
+            "surface-container-low": "#f6f3f2",
+            "on-tertiary-fixed": "#30004b",
+            "primary-container": "#6a1b9a",
+            "surface-container": "#f0eded",
+            "secondary-fixed-dim": "#59de9b",
+            "background": "#fcf9f8",
+            "surface-tint": "#843ab4",
+            "on-primary-fixed-variant": "#6a1b9a",
+            "on-secondary-fixed": "#002111",
+            "on-primary": "#ffffff",
+            "surface-dim": "#dcd9d9",
+            "surface": "#fcf9f8",
+            "tertiary-container": "#6c169c",
+            "on-primary-container": "#da9cff",
+            "on-error-container": "#93000a",
+            "primary-fixed": "#f4d9ff",
+            "on-background": "#1b1b1c",
+            "error-container": "#ffdad6",
+            "error": "#ba1a1a",
+            "on-secondary-fixed-variant": "#005232",
+            "on-secondary": "#ffffff",
+            "on-secondary-container": "#007147",
+            "tertiary-fixed-dim": "#e5b4ff",
+            "primary": "#4e0078",
+            "surface-container-high": "#eae7e7"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "space-lg": "1.5rem",
+            "margin": "1rem",
+            "space-md": "1rem",
+            "gutter": "1rem",
+            "space-xs": "0.25rem",
+            "space-xl": "2rem",
+            "space-sm": "0.5rem"
+          },
+          "fontFamily": {
+            "body-md": ["Noto Sans Malayalam"],
+            "label-sm": ["Poppins"],
+            "headline-sm": ["Poppins"],
+            "body-lg": ["Noto Sans Malayalam"],
+            "headline-md": ["Noto Sans Malayalam"],
+            "label-md": ["Poppins"],
+            "label-lg": ["Poppins"],
+            "headline-lg": ["Noto Sans Malayalam"],
+            "display-lg": ["Noto Sans Malayalam"],
+            "title-md": ["Noto Sans Malayalam"],
+            "body-sm": ["Poppins"]
+          },
+          "fontSize": {
+            "body-md": ["15px", { "lineHeight": "25px", "fontWeight": "400" }],
+            "label-sm": ["11px", { "lineHeight": "14px", "letterSpacing": "0.03em", "fontWeight": "500" }],
+            "headline-sm": ["18px", { "lineHeight": "24px", "fontWeight": "600" }],
+            "body-lg": ["17px", { "lineHeight": "29px", "fontWeight": "400" }],
+            "headline-md": ["20px", { "lineHeight": "28px", "fontWeight": "600" }],
+            "label-md": ["12px", { "lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "500" }],
+            "label-lg": ["14px", { "lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "600" }],
+            "headline-lg": ["24px", { "lineHeight": "34px", "letterSpacing": "-0.01em", "fontWeight": "700" }],
+            "display-lg": ["28px", { "lineHeight": "38px", "letterSpacing": "-0.01em", "fontWeight": "700" }],
+            "title-md": ["16px", { "lineHeight": "24px", "fontWeight": "600" }],
+            "body-sm": ["14px", { "lineHeight": "20px", "fontWeight": "400" }]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+    }
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+  </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-surface text-on-surface antialiased min-h-screen pb-24">
+<header class="sticky top-0 z-40 bg-surface-container-lowest dark:bg-inverse-surface shadow-sm dark:shadow-none">
+<div class="flex justify-between items-center w-full px-4 py-3 max-w-4xl mx-auto">
+<div class="flex items-center gap-3">
+<button aria-label="Library" class="w-10 h-10 flex items-center justify-center rounded-xl text-primary dark:text-inverse-primary hover:bg-surface-container-low dark:hover:bg-surface-container-high active:scale-95 transition-all duration-200" type="button">
+<span class="material-symbols-outlined" data-icon="menu_book">menu_book</span>
+</button>
+<span class="text-headline-md font-headline-md font-bold text-primary dark:text-inverse-primary tracking-tight">BALAG</span>
+</div>
+<nav class="hidden md:flex items-center gap-6">
+<a class="font-label-lg text-label-lg text-on-surface-variant hover:text-primary transition-colors" href="../05._home_dashboard/code.html">Home</a>
+<a class="font-label-lg text-label-lg text-primary font-semibold" href="../06._magazine_rack/code.html">Rack</a>
+<a class="font-label-lg text-label-lg text-on-surface-variant hover:text-primary transition-colors" href="../09._subscription_plans/code.html">Subscription</a>
+<a class="font-label-lg text-label-lg text-on-surface-variant hover:text-primary transition-colors" href="../13._my_profile/code.html">Profile</a>
+</nav>
+<button aria-label="Notifications" class="relative w-10 h-10 flex items-center justify-center rounded-xl text-on-surface-variant dark:text-surface-variant hover:bg-surface-container-low dark:hover:bg-surface-container-high hover:text-on-surface active:scale-95 transition-all duration-200" type="button">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+<span class="absolute top-2.5 right-2.5 w-2 h-2 rounded-full bg-secondary"></span>
+</button>
+</div>
+</header>
+<main class="max-w-4xl mx-auto px-4 pt-6 space-y-6">
+<section class="flex items-center justify-between gap-4">
+<div>
+<h1 class="font-headline-sm text-headline-sm text-on-surface font-bold tracking-tight">Magazine Rack</h1>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-0.5">Browse monthly Malayalam literary editions</p>
+</div>
+<button aria-label="Search issues" class="w-12 h-12 flex items-center justify-center rounded-xl bg-surface-container-lowest text-primary shadow-sm hover:bg-surface-container-low active:scale-95 transition-all duration-200" id="search-toggle-btn" type="button">
+<span class="material-symbols-outlined" data-icon="search">search</span>
+</button>
+</section>
+<div class="hidden" id="search-bar-container">
+<div class="relative">
+<span class="material-symbols-outlined absolute left-3.5 top-1/2 -translate-y-1/2 text-on-surface-variant" data-icon="search">search</span>
+<input class="w-full bg-surface-container-lowest rounded-xl pl-11 pr-4 py-3.5 font-body-sm text-body-sm text-on-surface border border-outline-variant focus:border-primary-container focus:ring-0 outline-none transition-colors" id="issue-search-input" placeholder="Search issues by month or year..." type="text"/>
+</div>
+</div>
+<section aria-label="Year selection" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1">
+<button class="year-tab px-5 py-2.5 rounded-full font-label-lg text-label-lg bg-primary-fixed text-primary font-semibold transition-all duration-200 active:scale-95 shrink-0" data-year="2026" type="button">
+        2026
+      </button>
+<button class="year-tab px-5 py-2.5 rounded-full font-label-lg text-label-lg bg-surface-container-lowest text-on-surface-variant hover:bg-surface-container-low transition-all duration-200 active:scale-95 shrink-0" data-year="2025" type="button">
+        2025
+      </button>
+<button class="year-tab px-5 py-2.5 rounded-full font-label-lg text-label-lg bg-surface-container-lowest text-on-surface-variant hover:bg-surface-container-low transition-all duration-200 active:scale-95 shrink-0" data-year="2024" type="button">
+        2024
+      </button>
+<button class="year-tab px-5 py-2.5 rounded-full font-label-lg text-label-lg bg-surface-container-lowest text-on-surface-variant hover:bg-surface-container-low transition-all duration-200 active:scale-95 shrink-0" data-year="2023" type="button">
+        2023
+      </button>
+</section>
+<section class="grid grid-cols-1 md:grid-cols-2 gap-4" id="magazine-list">
+<!-- Issue 1: Unlocked -->
+<article class="magazine-card bg-surface-container-lowest rounded-2xl p-4 shadow-sm flex gap-4 items-center transition-all duration-200 hover:shadow-md" data-title="ഡിസംബർ 2026" data-year="2026">
+<div class="w-24 h-32 shrink-0 rounded-xl overflow-hidden bg-surface-container relative">
+<img class="w-full h-full object-cover" data-alt="Minimalist Malayalam literary magazine cover for December 2026 featuring abstract royal purple and emerald green botanical motifs on a warm cream paper background, clean editorial typography, soft studio lighting, modern corporate minimalism." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBOYc5YPHiVo5aQ05i3EjQRy8ANwZwsJC9DVAc0UZ8tbAkJS3tIRWDpL7N9DXqovXuRiaKAeCaxy4f8iGnPNP_HasZa4JUkr-k1oSevvjLNaskcLtiwP9E9jsOaosRKKcQsJnqXp_LaqycaK2VJIXHAzk6WdemvzDO1uvUi82lHjGbHz3u0tGLH0I0FQ7swod7dP_kLqlw4qjfYyaHSO04VkPKEYsds_yh6LNDEZSAv"/>
+<span class="absolute top-2 left-2 px-2 py-0.5 rounded-full bg-secondary-container text-on-secondary-container font-label-sm text-label-sm">Latest</span>
+</div>
+<div class="flex-1 min-w-0 flex flex-col justify-between h-32 py-0.5">
+<div>
+<p class="font-label-md text-label-md text-on-surface-variant">Dec 01, 2026</p>
+<h2 class="font-headline-md text-headline-md text-on-surface mt-1 truncate">ഡിസംബർ 2026</h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-0.5 truncate">Year-End Literary Special</p>
+</div>
+<div class="flex items-center justify-between gap-2 pt-2">
+<span class="inline-flex items-center gap-1 font-label-sm text-label-sm text-secondary">
+<span class="material-symbols-outlined text-[16px]" data-icon="check_circle">check_circle</span>
+              Unlocked
+            </span>
+<button onclick="window.location.href='../07._magazine_details/code.html'" class="px-5 py-2.5 rounded-xl bg-secondary text-on-secondary font-label-lg text-label-lg shadow-sm hover:opacity-95 active:scale-95 transition-all duration-200" type="button">
+              Read
+            </button>
+</div>
+</div>
+</article>
+<!-- Issue 2: Unlocked -->
+<article class="magazine-card bg-surface-container-lowest rounded-2xl p-4 shadow-sm flex gap-4 items-center transition-all duration-200 hover:shadow-md" data-title="നവംബർ 2026" data-year="2026">
+<div class="w-24 h-32 shrink-0 rounded-xl overflow-hidden bg-surface-container relative">
+<img class="w-full h-full object-cover" data-alt="Contemporary Malayalam literary magazine cover for November 2026 showcasing a serene Kerala monsoon landscape in muted lavender and deep plum watercolor tones, minimalist editorial layout, soft diffused daylight." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCHESQ3lI6Fv-03oH42lWTwi6J7ImcmEi7jbLXWNLTfG6uEENYAWaJruIao9yhCfeZSRVd7s4J7NTJFG6b9ND2-ZHLK98ibE7ZIGlazRLIq5IrDzC20dmCiFBulFc9p8Dd3z--GliCyZNF_ycVJMMDskw9WYGkI7dhKPE4Htp23opv9K4w8P6sGbDA_tYCNOEWd90plCd4QgkFiIvdyQJuEuu6SoSU17xMo22ngpR8Z"/>
+</div>
+<div class="flex-1 min-w-0 flex flex-col justify-between h-32 py-0.5">
+<div>
+<p class="font-label-md text-label-md text-on-surface-variant">Nov 01, 2026</p>
+<h2 class="font-headline-md text-headline-md text-on-surface mt-1 truncate">നവംബർ 2026</h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-0.5 truncate">Poetry &amp; Cultural Essays</p>
+</div>
+<div class="flex items-center justify-between gap-2 pt-2">
+<span class="inline-flex items-center gap-1 font-label-sm text-label-sm text-secondary">
+<span class="material-symbols-outlined text-[16px]" data-icon="check_circle">check_circle</span>
+              Unlocked
+            </span>
+<button onclick="window.location.href='../07._magazine_details/code.html'" class="px-5 py-2.5 rounded-xl bg-secondary text-on-secondary font-label-lg text-label-lg shadow-sm hover:opacity-95 active:scale-95 transition-all duration-200" type="button">
+              Read
+            </button>
+</div>
+</div>
+</article>
+<!-- Issue 3: Locked -->
+<article class="magazine-card bg-surface-container-lowest rounded-2xl p-4 shadow-sm flex gap-4 items-center transition-all duration-200 hover:shadow-md" data-title="ഒക്ടോബർ 2026" data-year="2026">
+<div class="w-24 h-32 shrink-0 rounded-xl overflow-hidden bg-surface-container relative">
+<img class="w-full h-full object-cover opacity-80" data-alt="Refined Malayalam magazine cover for October 2026 with geometric architectural arches in soft violet and warm ivory, minimalist editorial design, subtle paper texture, calm intellectual mood." src="https://lh3.googleusercontent.com/aida-public/AB6AXuC_cRAPDFXvJRsMOHI4LRpSzD_8oOHw_cpDaBdLWoqYYv0_xRZ4hiVz2hWmM_SBpEW-iZuFu32meq7_a0Dj0Wzvln9_yw39gBwe17FKKRkqiqjj76a4BM7LLJI4pR8YKchgWv4yqp9lyt3wObpruxHnCso3b19yjmkZQprVFrC1XHYmlyEhPSqaZRloMkUNGviD6YMHos4z_-JjhWzzqyLf8bV9xBtUu564lMNIyZ4l"/>
+<div class="absolute inset-0 bg-on-surface/20 flex items-center justify-center">
+<div class="w-9 h-9 rounded-full bg-surface-container-lowest/90 flex items-center justify-center text-primary shadow-sm">
+<span class="material-symbols-outlined text-[20px]" data-icon="lock">lock</span>
+</div>
+</div>
+</div>
+<div class="flex-1 min-w-0 flex flex-col justify-between h-32 py-0.5">
+<div>
+<p class="font-label-md text-label-md text-on-surface-variant">Oct 01, 2026</p>
+<h2 class="font-headline-md text-headline-md text-on-surface mt-1 truncate">ഒക്ടോബർ 2026</h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-0.5 truncate">Fiction &amp; Short Stories</p>
+</div>
+<div class="flex items-center justify-between gap-2 pt-2">
+<button onclick="window.location.href='../09._subscription_plans/code.html'" class="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-primary-fixed text-primary font-label-lg text-label-lg hover:bg-primary-fixed-dim active:scale-95 transition-all duration-200" type="button">
+<span class="material-symbols-outlined text-[18px]" data-icon="lock">lock</span>
+              Subscribe to Read
+            </button>
+</div>
+</div>
+</article>
+<!-- Issue 4: Locked -->
+<article class="magazine-card bg-surface-container-lowest rounded-2xl p-4 shadow-sm flex gap-4 items-center transition-all duration-200 hover:shadow-md" data-title="സെപ്റ്റംബർ 2026" data-year="2026">
+<div class="w-24 h-32 shrink-0 rounded-xl overflow-hidden bg-surface-container relative">
+<img class="w-full h-full object-cover opacity-80" data-alt="Minimalist Malayalam periodical cover for September 2026 featuring classic fountain pen nib illustration in deep purple and emerald ink on crisp white background, modern editorial aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuALCeAywu5W7Vo-mkvLVNgRX7tbo7RjYaTOlfg5CjBARrPooKDgImBI4ob9ooaHS1gSMOSzxR7JHqy4qOfD8atgTncppWW3NIIZqs3s5JMEGxbF9iXYScknlfj7Zn-_Qk21etZlhAh5UjMiaZ-jDfCfRvwd_1WkYECJQY2EZPtVHzFwmy4M01_ATydd9wS0OrnP4ZPqdx3eJ1hwL3UwGxr9viqjJY0gXigedtkQR5mO"/>
+<div class="absolute inset-0 bg-on-surface/20 flex items-center justify-center">
+<div class="w-9 h-9 rounded-full bg-surface-container-lowest/90 flex items-center justify-center text-primary shadow-sm">
+<span class="material-symbols-outlined text-[20px]" data-icon="lock">lock</span>
+</div>
+</div>
+</div>
+<div class="flex-1 min-w-0 flex flex-col justify-between h-32 py-0.5">
+<div>
+<p class="font-label-md text-label-md text-on-surface-variant">Sep 01, 2026</p>
+<h2 class="font-headline-md text-headline-md text-on-surface mt-1 truncate">സെപ്റ്റംബർ 2026</h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-0.5 truncate">Onam Special Edition</p>
+</div>
+<div class="flex items-center justify-between gap-2 pt-2">
+<button onclick="window.location.href='../09._subscription_plans/code.html'" class="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-primary-fixed text-primary font-label-lg text-label-lg hover:bg-primary-fixed-dim active:scale-95 transition-all duration-200" type="button">
+<span class="material-symbols-outlined text-[18px]" data-icon="lock">lock</span>
+              Subscribe to Read
+            </button>
+</div>
+</div>
+</article>
+</section>
+</main>
+<nav aria-label="Bottom navigation" class="md:hidden fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-2 py-2 bg-surface-container-lowest dark:bg-inverse-surface shadow-md dark:shadow-none">
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-surface-variant px-3 py-1.5 hover:bg-surface-container-low dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-inverse-on-surface rounded-xl active:scale-95 transition-all duration-200" href="../05._home_dashboard/code.html">
+<span class="material-symbols-outlined" data-icon="home">home</span>
+<span class="text-label-sm font-label-sm mt-0.5">Home</span>
+</a>
+<a aria-current="page" class="flex flex-col items-center justify-center bg-primary-fixed dark:bg-primary-container text-primary dark:text-on-primary-container rounded-xl px-3 py-1.5 active:scale-95 transition-all duration-200" href="../06._magazine_rack/code.html">
+<span class="material-symbols-outlined" data-icon="library_books" data-weight="fill" style="font-variation-settings: 'FILL' 1;">library_books</span>
+<span class="text-label-sm font-label-sm mt-0.5 font-semibold">Rack</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-surface-variant px-3 py-1.5 hover:bg-surface-container-low dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-inverse-on-surface rounded-xl active:scale-95 transition-all duration-200" href="../09._subscription_plans/code.html">
+<span class="material-symbols-outlined" data-icon="card_membership">card_membership</span>
+<span class="text-label-sm font-label-sm mt-0.5">Subscription</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-surface-variant px-3 py-1.5 hover:bg-surface-container-low dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-inverse-on-surface rounded-xl active:scale-95 transition-all duration-200" href="../13._my_profile/code.html">
+<span class="material-symbols-outlined" data-icon="person">person</span>
+<span class="text-label-sm font-label-sm mt-0.5">Profile</span>
+</a>
+</nav>
+<script>
+    const searchToggleBtn = document.getElementById('search-toggle-btn');
+    const searchBarContainer = document.getElementById('search-bar-container');
+    const searchInput = document.getElementById('issue-search-input');
+    const yearTabs = document.querySelectorAll('.year-tab');
+    const magazineCards = document.querySelectorAll('.magazine-card');
+
+    searchToggleBtn.addEventListener('click', () => {
+      searchBarContainer.classList.toggle('hidden');
+      if (!searchBarContainer.classList.contains('hidden')) {
+        searchInput.focus();
+      }
+    });
+
+    yearTabs.forEach(tab => {
+      tab.addEventListener('click', () => {
+        yearTabs.forEach(t => {
+          t.classList.remove('bg-primary-fixed', 'text-primary', 'font-semibold');
+          t.classList.add('bg-surface-container-lowest', 'text-on-surface-variant');
+        });
+        tab.classList.remove('bg-surface-container-lowest', 'text-on-surface-variant');
+        tab.classList.add('bg-primary-fixed', 'text-primary', 'font-semibold');
+      });
+    });
+
+    searchInput.addEventListener('input', (e) => {
+      const query = e.target.value.toLowerCase().trim();
+      magazineCards.forEach(card => {
+        const title = (card.getAttribute('data-title') || '').toLowerCase();
+        const text = card.textContent.toLowerCase();
+        if (title.includes(query) || text.includes(query)) {
+          card.classList.remove('hidden');
+        } else {
+          card.classList.add('hidden');
+        }
+      });
+    });
+  </script>
+<script src="../balag-nav.js"></script>
+</body></html>

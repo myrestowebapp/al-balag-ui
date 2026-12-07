@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>BALAG — Home Dashboard</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Malayalam:wght@400;500;600;700&amp;family=Poppins:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "tertiary": "#4e0076",
+            "tertiary-fixed": "#f5d9ff",
+            "on-error": "#ffffff",
+            "on-tertiary": "#ffffff",
+            "primary-fixed-dim": "#e4b5ff",
+            "outline": "#7f7383",
+            "on-surface": "#1b1b1c",
+            "inverse-surface": "#303030",
+            "inverse-primary": "#e4b5ff",
+            "on-tertiary-container": "#db9bff",
+            "on-primary-fixed": "#2f004b",
+            "secondary": "#006d43",
+            "outline-variant": "#d0c2d3",
+            "inverse-on-surface": "#f3f0ef",
+            "on-surface-variant": "#4d4351",
+            "secondary-container": "#75f8b3",
+            "on-tertiary-fixed-variant": "#6c179d",
+            "secondary-fixed": "#78fbb6",
+            "surface-bright": "#fcf9f8",
+            "surface-variant": "#e5e2e1",
+            "surface-container-highest": "#e5e2e1",
+            "surface-container-lowest": "#ffffff",
+            "surface-container-low": "#f6f3f2",
+            "on-tertiary-fixed": "#30004b",
+            "primary-container": "#6a1b9a",
+            "surface-container": "#f0eded",
+            "secondary-fixed-dim": "#59de9b",
+            "background": "#fcf9f8",
+            "surface-tint": "#843ab4",
+            "on-primary-fixed-variant": "#6a1b9a",
+            "on-secondary-fixed": "#002111",
+            "on-primary": "#ffffff",
+            "surface-dim": "#dcd9d9",
+            "surface": "#fcf9f8",
+            "tertiary-container": "#6c169c",
+            "on-primary-container": "#da9cff",
+            "on-error-container": "#93000a",
+            "primary-fixed": "#f4d9ff",
+            "on-background": "#1b1b1c",
+            "error-container": "#ffdad6",
+            "error": "#ba1a1a",
+            "on-secondary-fixed-variant": "#005232",
+            "on-secondary": "#ffffff",
+            "on-secondary-container": "#007147",
+            "tertiary-fixed-dim": "#e5b4ff",
+            "primary": "#4e0078",
+            "surface-container-high": "#eae7e7"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "space-lg": "1.5rem",
+            "margin": "1rem",
+            "space-md": "1rem",
+            "gutter": "1rem",
+            "space-xs": "0.25rem",
+            "space-xl": "2rem",
+            "space-sm": "0.5rem"
+          },
+          "fontFamily": {
+            "body-md": ["Noto Sans Malayalam"],
+            "label-sm": ["Poppins"],
+            "headline-sm": ["Poppins"],
+            "body-lg": ["Noto Sans Malayalam"],
+            "headline-md": ["Noto Sans Malayalam"],
+            "label-md": ["Poppins"],
+            "label-lg": ["Poppins"],
+            "headline-lg": ["Noto Sans Malayalam"],
+            "display-lg": ["Noto Sans Malayalam"],
+            "title-md": ["Noto Sans Malayalam"],
+            "body-sm": ["Poppins"]
+          },
+          "fontSize": {
+            "body-md": ["15px", { "lineHeight": "25px", "fontWeight": "400" }],
+            "label-sm": ["11px", { "lineHeight": "14px", "letterSpacing": "0.03em", "fontWeight": "500" }],
+            "headline-sm": ["18px", { "lineHeight": "24px", "fontWeight": "600" }],
+            "body-lg": ["17px", { "lineHeight": "29px", "fontWeight": "400" }],
+            "headline-md": ["20px", { "lineHeight": "28px", "fontWeight": "600" }],
+            "label-md": ["12px", { "lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "500" }],
+            "label-lg": ["14px", { "lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "600" }],
+            "headline-lg": ["24px", { "lineHeight": "34px", "letterSpacing": "-0.01em", "fontWeight": "700" }],
+            "display-lg": ["28px", { "lineHeight": "38px", "letterSpacing": "-0.01em", "fontWeight": "700" }],
+            "title-md": ["16px", { "lineHeight": "24px", "fontWeight": "600" }],
+            "body-sm": ["14px", { "lineHeight": "20px", "fontWeight": "400" }]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    .editorial-shadow {
+      box-shadow: 0 8px 24px -4px rgba(106, 27, 154, 0.08), 0 2px 8px -2px rgba(106, 27, 154, 0.04);
+    }
+    .cta-shadow {
+      box-shadow: 0 6px 16px -2px rgba(106, 27, 154, 0.25);
+    }
+  </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-surface text-on-surface antialiased min-h-screen pb-24">
+<!-- TopAppBar -->
+<header class="sticky top-0 z-40 w-full bg-surface-container-lowest dark:bg-inverse-surface shadow-sm dark:shadow-none">
+<div class="max-w-md mx-auto flex justify-between items-center w-full px-4 py-3">
+<div class="flex items-center gap-3">
+<button aria-label="Open magazine menu" class="w-10 h-10 rounded-xl flex items-center justify-center text-primary dark:text-inverse-primary hover:bg-surface-container-low dark:hover:bg-surface-container-high active:scale-95 transition-all duration-200" type="button">
+<span class="material-symbols-outlined">menu_book</span>
+</button>
+<span class="text-headline-md font-headline-md font-bold text-primary dark:text-inverse-primary tracking-tight">BALAG</span>
+</div>
+<!-- Desktop/Tablet Nav Cluster (hidden on mobile) -->
+<nav class="hidden md:flex items-center gap-4">
+<a class="font-label-lg text-label-lg text-primary dark:text-inverse-primary font-semibold px-3 py-1.5 rounded-xl bg-primary-fixed" href="../05._home_dashboard/code.html">Home</a>
+<a class="font-label-lg text-label-lg text-on-surface-variant hover:bg-surface-container-low px-3 py-1.5 rounded-xl transition-all duration-200" href="../06._magazine_rack/code.html">Rack</a>
+<a class="font-label-lg text-label-lg text-on-surface-variant hover:bg-surface-container-low px-3 py-1.5 rounded-xl transition-all duration-200" href="../09._subscription_plans/code.html">Subscription</a>
+<a class="font-label-lg text-label-lg text-on-surface-variant hover:bg-surface-container-low px-3 py-1.5 rounded-xl transition-all duration-200" href="../13._my_profile/code.html">Profile</a>
+</nav>
+<button aria-label="Notifications" class="relative w-10 h-10 rounded-xl flex items-center justify-center text-on-surface-variant dark:text-surface-variant hover:bg-surface-container-low dark:hover:bg-surface-container-high hover:text-on-surface active:scale-95 transition-all duration-200" type="button">
+<span class="material-symbols-outlined">notifications</span>
+<span class="absolute top-2.5 right-2.5 w-2 h-2 rounded-full bg-secondary"></span>
+</button>
+</div>
+</header>
+<!-- Main Content Canvas -->
+<main class="max-w-md mx-auto px-4 pt-6 space-y-6">
+<!-- Personalized Greeting -->
+<section aria-label="Greeting" class="flex items-center justify-between">
+<div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Good Morning,</p>
+<h1 class="font-headline-sm text-headline-sm text-on-surface mt-0.5">Ahammed</h1>
+</div>
+<div class="px-3 py-1.5 rounded-full bg-primary-fixed text-on-primary-fixed-variant font-label-sm text-label-sm flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[16px]" style="font-variation-settings: 'FILL' 1;">verified</span>
+<span>Active Reader</span>
+</div>
+</section>
+<!-- Featured Latest Magazine Issue Card -->
+<section aria-label="Featured Latest Issue">
+<article class="bg-surface-container-lowest rounded-xl p-4 editorial-shadow overflow-hidden">
+<div class="relative w-full aspect-[16/10] rounded-xl overflow-hidden bg-surface-container-low mb-4">
+<img class="w-full h-full object-cover" data-alt="A refined editorial photograph of a modern Malayalam literary magazine cover resting on a clean white linen table in soft morning sunlight. The cover features minimalist geometric typography, deep royal purple and emerald green accents, and subtle botanical illustrations. The atmosphere is calm, intellectual, and culturally dignified, matching a high-end light-mode digital publishing aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuA0jjew8QtdORFIfVn9VkQQkhhyZTmhVN9V9kZUqVnpyw_MbZBcoRVoJDHcSKrj0uIiusIoPCpj_KSj3lLxSsrCoU2di21tcMtkcmNPl_yWqZqjn0gagkjA8x3TbFb3HZIxAVljEq8oIomOMQufFZQQ0UJs-pWFoMFKMj7FfMc2W7mrUwRaLjg0rFluSkAwf-pg6PEatGJC0R3oBdQyjUlxpiDl2niyNeUGfj4srPkt"/>
+<div class="absolute top-3 left-3">
+<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-secondary text-on-secondary font-label-sm text-label-sm shadow-sm">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary-fixed"></span>
+              Latest Issue
+            </span>
+</div>
+</div>
+<div class="space-y-1.5">
+<p class="font-label-md text-label-md text-primary-container">ഡിസംബർ 2026</p>
+<h2 class="font-headline-md text-headline-md text-on-surface">ബലാഘ് (ബലാബു) മാസിക</h2>
+<p class="font-body-md text-body-md text-on-surface-variant line-clamp-2">
+            സാംസ്കാരിക ലേഖനങ്ങളും കവിതകളും കഥകളും ഉൾക്കൊള്ളുന്ന പുതിയ ലക്കം ഇപ്പോൾ വായിക്കാം.
+          </p>
+</div>
+<div class="mt-4 pt-2 flex items-center gap-3">
+<button onclick="window.location.href='../07._magazine_details/code.html'" class="flex-1 bg-primary-container text-on-primary font-label-lg text-label-lg py-3 px-5 rounded-xl cta-shadow flex items-center justify-center gap-2 hover:bg-primary active:scale-95 transition-all duration-200" type="button">
+<span class="material-symbols-outlined text-[20px]">auto_stories</span>
+<span>Read Now</span>
+</button>
+<button onclick="window.balagToast && window.balagToast('Saved to Bookmarks')" aria-label="Bookmark issue" class="w-12 h-12 rounded-xl bg-surface-container-low text-on-surface-variant flex items-center justify-center hover:bg-primary-fixed hover:text-primary active:scale-95 transition-all duration-200" type="button">
+<span class="material-symbols-outlined">bookmark_add</span>
+</button>
+</div>
+</article>
+</section>
+<!-- Quick-Access 2x2 Shortcut Grid -->
+<section aria-label="Quick Access">
+<div class="flex items-center justify-between mb-3">
+<h3 class="font-headline-sm text-headline-sm text-on-surface">Quick Access</h3>
+<span class="font-label-sm text-label-sm text-on-surface-variant">4 shortcuts</span>
+</div>
+<div class="grid grid-cols-2 gap-4">
+<!-- Magazine Rack -->
+<a class="bg-surface-container-lowest rounded-xl p-4 editorial-shadow flex flex-col justify-between min-h-[116px] hover:bg-surface-container-low active:scale-95 transition-all duration-200" href="../06._magazine_rack/code.html">
+<div class="w-10 h-10 rounded-xl bg-primary-fixed text-primary flex items-center justify-center">
+<span class="material-symbols-outlined">library_books</span>
+</div>
+<div class="mt-3">
+<p class="font-label-lg text-label-lg text-on-surface">Magazine Rack</p>
+<p class="font-label-sm text-label-sm text-on-surface-variant mt-0.5">All past issues</p>
+</div>
+</a>
+<!-- Subscription -->
+<a class="bg-surface-container-lowest rounded-xl p-4 editorial-shadow flex flex-col justify-between min-h-[116px] hover:bg-surface-container-low active:scale-95 transition-all duration-200" href="../09._subscription_plans/code.html">
+<div class="w-10 h-10 rounded-xl bg-secondary-container text-on-secondary-container flex items-center justify-center">
+<span class="material-symbols-outlined">card_membership</span>
+</div>
+<div class="mt-3">
+<p class="font-label-lg text-label-lg text-on-surface">Subscription</p>
+<p class="font-label-sm text-label-sm text-on-surface-variant mt-0.5">Manage plan</p>
+</div>
+</a>
+<!-- My Account -->
+<a class="bg-surface-container-lowest rounded-xl p-4 editorial-shadow flex flex-col justify-between min-h-[116px] hover:bg-surface-container-low active:scale-95 transition-all duration-200" href="../13._my_profile/code.html">
+<div class="w-10 h-10 rounded-xl bg-tertiary-fixed text-on-tertiary-fixed-variant flex items-center justify-center">
+<span class="material-symbols-outlined">person</span>
+</div>
+<div class="mt-3">
+<p class="font-label-lg text-label-lg text-on-surface">My Account</p>
+<p class="font-label-sm text-label-sm text-on-surface-variant mt-0.5">Profile &amp; saved</p>
+</div>
+</a>
+<!-- Help & Support -->
+<a class="bg-surface-container-lowest rounded-xl p-4 editorial-shadow flex flex-col justify-between min-h-[116px] hover:bg-surface-container-low active:scale-95 transition-all duration-200" href="../15._help_support/code.html">
+<div class="w-10 h-10 rounded-xl bg-surface-container text-on-surface-variant flex items-center justify-center">
+<span class="material-symbols-outlined">support_agent</span>
+</div>
+<div class="mt-3">
+<p class="font-label-lg text-label-lg text-on-surface">Help &amp; Support</p>
+<p class="font-label-sm text-label-sm text-on-surface-variant mt-0.5">Get assistance</p>
+</div>
+</a>
+</div>
+</section>
+</main>
+<!-- BottomNavBar (Mobile) -->
+<nav aria-label="Bottom Navigation" class="md:hidden fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-2 py-2 bg-surface-container-lowest dark:bg-inverse-surface shadow-md dark:shadow-none">
+<a class="flex flex-col items-center justify-center bg-primary-fixed dark:bg-primary-container text-primary dark:text-on-primary-container rounded-xl px-3 py-1.5 active:scale-95 transition-all duration-200" href="../05._home_dashboard/code.html">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">home</span>
+<span class="font-label-sm text-label-sm mt-0.5">Home</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-surface-variant px-3 py-1.5 hover:bg-surface-container-low dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-inverse-on-surface rounded-xl active:scale-95 transition-all duration-200" href="../06._magazine_rack/code.html">
+<span class="material-symbols-outlined">library_books</span>
+<span class="font-label-sm text-label-sm mt-0.5">Rack</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-surface-variant px-3 py-1.5 hover:bg-surface-container-low dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-inverse-on-surface rounded-xl active:scale-95 transition-all duration-200" href="../09._subscription_plans/code.html">
+<span class="material-symbols-outlined">card_membership</span>
+<span class="font-label-sm text-label-sm mt-0.5">Subscription</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-surface-variant px-3 py-1.5 hover:bg-surface-container-low dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-inverse-on-surface rounded-xl active:scale-95 transition-all duration-200" href="../13._my_profile/code.html">
+<span class="material-symbols-outlined">person</span>
+<span class="font-label-sm text-label-sm mt-0.5">Profile</span>
+</a>
+</nav>
+<script src="../balag-nav.js"></script>
+</body></html>
