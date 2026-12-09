@@ -83,9 +83,9 @@
         `).join('')}
       </div>
       <div style="padding:12px 16px;border-top:1px solid #eae7e7;">
-        <a href="${ROUTES.index}" target="_top" style="display:flex;align-items:center;justify-content:center;gap:8px;padding:10px;border-radius:12px;background:#f0eded;color:#4e0078;text-decoration:none;font-size:13px;font-weight:600;">
-          <span class="material-symbols-outlined" style="font-size:18px;">grid_view</span>
-          <span>All Demo Screens</span>
+        <a href="${ROUTES.login}" style="display:flex;align-items:center;justify-content:center;gap:8px;padding:10px;border-radius:12px;background:#f0eded;color:#4e0078;text-decoration:none;font-size:13px;font-weight:600;">
+          <span class="material-symbols-outlined" style="font-size:18px;">logout</span>
+          <span>Sign Out</span>
         </a>
       </div>
     `;
